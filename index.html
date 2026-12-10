@@ -1256,7 +1256,7 @@ function displayAIResults(result,mode){
   if(result.analysis&&result.analysis.summary){
     $('aiSummaryPanel').classList.remove('hidden');
     let h='<p>'+escHTML(result.analysis.summary)+'</p>';
-    if(result.analysis.peakMinute)h+='<p style="margin-top:8px;font-size:0.8rem"><strong>'+T('peakLabel')+'</strong> '+T('minuteWord')+' '+result.analysis.peakMinute+(result.analysis.dominantTheme?' · <strong>'+T('themeLabel')+'</strong> '+escHTML(result.analysis.dominantTheme):'')+'</p>';
+    if(result.analysis.peakMinute)h+='<p style="margin-top:8px;font-size:0.8rem"><strong>'+T('peakLabel')+'</strong> '+T('minuteWord')+' '+escHTML(String(result.analysis.peakMinute))+(result.analysis.dominantTheme?' · <strong>'+T('themeLabel')+'</strong> '+escHTML(result.analysis.dominantTheme):'')+'</p>';
     $('aiSummaryText').innerHTML=h;
   }
   resultsSection.scrollIntoView({behavior:'smooth',block:'start'});
